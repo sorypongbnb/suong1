@@ -324,9 +324,9 @@ const xl=(L,bw,H)=>rows.map((r,i)=>(i%7===0&&n-1-i>=5)||i===n-1?`<text x="${L+i*
 
 /* heatmap */
 (function(){
- let W=900;const L=38,Tp=22,ch=34,gp=4,Rt=104,mon=new Date(rows[0].dt);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ const W=900,L=38,Tp=22,ch=34,gp=4,Rt=104,mon=new Date(rows[0].dt);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
  const u=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),wk=r=>Math.floor((u(r.dt)-u(mon))/6048e5);
- const nw=wk(rows[n-1])+1,cw=Math.max(58,(900-L-Rt)/nw),mn=Math.min(...rows.map(r=>r.v)),mxv=Math.max(...rows.map(r=>r.v)),H=Tp+7*(ch+gp);W=Math.round(L+nw*cw+Rt);
+ const nw=wk(rows[n-1])+1,cw=(W-L-Rt)/nw,mn=Math.min(...rows.map(r=>r.v)),mxv=Math.max(...rows.map(r=>r.v)),H=Tp+7*(ch+gp);
  const hc=(v,sp)=>{sp=sp||Math.max(mxv-avg,avg-mn)||1;const t=(v-avg)/sp,a=Math.min(1,Math.abs(t));
   if(a<.08)return{f:'rgba(0,123,95,.08)',tx:'#06281F'};
   return t>0?{f:`rgba(0,123,95,${(.22+.78*a).toFixed(2)})`,tx:a>.5?'#fff':'#06281F'}:{f:`rgba(241,190,72,${(.3+.7*a).toFixed(2)})`,tx:'#06281F'}};
@@ -341,7 +341,7 @@ const xl=(L,bw,H)=>rows.map((r,i)=>(i%7===0&&n-1-i>=5)||i===n-1?`<text x="${L+i*
  s+=`<text x="${ax+aw/2}" y="14" text-anchor="middle" class="ax">Average</text>`;
  wa.forEach((v,i)=>{const y=Tp+i*(ch+gp),c=hc(v,wsp);
   s+=`<g><title>${wn[i]}: average ${f0(v)} L, ${f0(v*RATE)} ៛ donated per ${wn[i]}</title><rect x="${ax}" y="${y}" width="${aw}" height="${ch}" rx="6" fill="${c.f}"${v===wm?' stroke="#06281F" stroke-width="2"':''}/><text x="${ax+aw/2}" y="${y+15}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${c.tx}">${f0(v)} L</text><text x="${ax+aw/2}" y="${y+28}" text-anchor="middle" font-size="9.5" fill="${c.tx}" opacity=".8">${f0(v*RATE/1000)}k ៛ a day</text></g>`});
- the same line followed by $('c6').style.minWidth=Math.round(W*.8)+'px';$('c6').innerHTML=s;
+ $('c6').setAttribute('viewBox',`0 0 ${W} ${H}`);$('c6').innerHTML=s;
  let bw=-1,bv=0;for(let w=0;w<nw;w++)if(cnt[w]>=5&&sums[w]/cnt[w]>bv){bv=sums[w]/cnt[w];bw=w}
  if(bw<0)for(let w=0;w<nw;w++)if(cnt[w]&&sums[w]/cnt[w]>bv){bv=sums[w]/cnt[w];bw=w}
  const d=new Date(mon);d.setDate(d.getDate()+bw*7);
